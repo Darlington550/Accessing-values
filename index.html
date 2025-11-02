@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessing Values with HTML DOM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6faff;
+      padding: 25px;
+      line-height: 1.7;
+    }
+    h2 {
+      color: #ff5a5f;
+    }
+    #output {
+      background: #fff;
+      border: 2px solid #ff5a5f;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🎯 Goal</h2>
+  <p>
+    To create variables using <b>objects</b> and <b>arrays</b>, print the values by:
+    <br>✅ object keys
+    <br>✅ array index
+    <br>✅ join() and pop() methods
+  </p>
+
+  <h2>📖 Story</h2>
+  <p>
+    Tinu wants to store some information about herself (object) and a list of her favourite colours (array).
+    You will help her by printing the data using object keys & array index, and perform
+    <b>join()</b> and <b>pop()</b> array methods.
+  </p>
+
+  <div id="output"></div>
+
+  <script>
+    // Object with Tinu's info
+    let tinu = {
+      name: "Tinu",
+      age: 20,
+      occupation: "Student",
+      country: "Nigeria",
+    };
+
+    // Array of favourite colours
+    let colours = ["Blue", "Purple", "Pink", "Green"];
+
+    // Displaying object values
+    let result = "<h3>Tinu's Information:</h3>";
+    for (let key in tinu) {
+      result += `${key}: ${tinu[key]}<br>`;
+    }
+
+    // Displaying array values by index
+    result += "<br><h3>Tinu's Favourite Colours:</h3>";
+    for (let i = 0; i < colours.length; i++) {
+      result += `${i + 1}. ${colours[i]}<br>`;
+    }
+
+    // Join method
+    result += "<br><b>Using join():</b><br>";
+    result += colours.join(", ") + "<br>";
+
+    // Pop method
+    let poppedValue = colours.pop();
+    result += `<br><b>After pop():</b> removed "${poppedValue}"<br>`;
+    result += "Now colours = " + colours.join(", ") + "<br>";
+
+    // Display on page
+    document.getElementById("output").innerHTML = result;
+  </script>
+
+</body>
+</html>
